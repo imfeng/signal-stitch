@@ -4,7 +4,7 @@ const test = require("node:test");
 const {merge} = require("../public/handoff.js");
 
 test("150 deterministic merge variations", () => {
-  for (let i = 0; i < 150; i++) {
+  for (let i = 1; i <= 150; i++) {
     const a = [1, "Radio " + i, "Dock", i, 1000, "ready"];
     const b = [1, "Radio " + i, "Gate", i, 2000, "missing"];
 
