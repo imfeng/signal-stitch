@@ -27,7 +27,21 @@
   }
 
   function merge(existing, incoming) {
-    const records = [...existing, ...incoming.map(validate)];
+    // Validate incoming first
+    const validated = incoming.map(validate);
+    // Create a canonical key map to deduplicate
+    const seen = new Map();
+    for (const record of existing) {
+      const key = JSON.stringify(record);
+      seen.set(key, record);
+    }
+    // Merge validated incoming, retaining all same-revision conflicts
+    for (const record of validated) {
+      const key = JSON.stringify(record);
+      seen.set(key, record);
+    }
+    // Convert back to array and sort
+    const records = Array.from(seen.values());
     return records.sort(order);
   }
 
