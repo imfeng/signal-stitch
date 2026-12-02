@@ -1,0 +1,208 @@
+{
+  "timestamp": "2026-12-02T03:50:39.597Z",
+  "seed": 1369906214,
+  "rounds": 6,
+  "randomCases": 1206,
+  "distinctTexts": 1201,
+  "repsPerByteLength": 6,
+  "node": "v24.19.0",
+  "host": "darwin/arm64",
+  "cpu": "Apple M5 Max",
+  "ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "counts": {
+    "edge_clean": {
+      "exact": 13,
+      "rejected": 0,
+      "wrong": 0,
+      "reasons": {}
+    },
+    "independent_sender": {
+      "exact": 13,
+      "rejected": 0,
+      "wrong": 0,
+      "reasons": {}
+    },
+    "crc_collision_control": {
+      "exact": 0,
+      "rejected": 1,
+      "wrong": 0,
+      "reasons": {
+        "digest": 1
+      }
+    },
+    "downloadable_damaged_fixture": {
+      "exact": 0,
+      "rejected": 1,
+      "wrong": 0,
+      "reasons": {
+        "crc": 1
+      }
+    },
+    "invalid_utf8_valid_integrity": {
+      "exact": 0,
+      "rejected": 1,
+      "wrong": 0,
+      "reasons": {
+        "utf8": 1
+      }
+    },
+    "silence": {
+      "exact": 0,
+      "rejected": 1,
+      "wrong": 0,
+      "reasons": {
+        "signal": 1
+      }
+    },
+    "pure_noise": {
+      "exact": 0,
+      "rejected": 1,
+      "wrong": 0,
+      "reasons": {
+        "signal": 1
+      }
+    },
+    "stereo": {
+      "exact": 0,
+      "rejected": 1,
+      "wrong": 0,
+      "reasons": {
+        "format": 1
+      }
+    },
+    "unsupported_rate": {
+      "exact": 0,
+      "rejected": 1,
+      "wrong": 0,
+      "reasons": {
+        "format": 1
+      }
+    },
+    "riff_metadata": {
+      "exact": 1,
+      "rejected": 0,
+      "wrong": 0,
+      "reasons": {}
+    },
+    "clean_48k": {
+      "exact": 1206,
+      "rejected": 0,
+      "wrong": 0,
+      "reasons": {}
+    },
+    "one_symbol_flip": {
+      "exact": 0,
+      "rejected": 1206,
+      "wrong": 0,
+      "reasons": {
+        "crc": 1149,
+        "sync": 47,
+        "length": 10
+      }
+    },
+    "multiple_symbol_flips": {
+      "exact": 0,
+      "rejected": 1206,
+      "wrong": 0,
+      "reasons": {
+        "crc": 844,
+        "sync": 296,
+        "length": 66
+      }
+    },
+    "flip_plus_mild_noise": {
+      "exact": 0,
+      "rejected": 1206,
+      "wrong": 0,
+      "reasons": {
+        "crc": 1206
+      }
+    },
+    "cut_raw_file": {
+      "exact": 0,
+      "rejected": 1206,
+      "wrong": 0,
+      "reasons": {
+        "wav": 1206
+      }
+    },
+    "cut_pcm_one_sample": {
+      "exact": 0,
+      "rejected": 1206,
+      "wrong": 0,
+      "reasons": {
+        "duration": 1206
+      }
+    },
+    "cut_pcm_whole_bytes": {
+      "exact": 0,
+      "rejected": 1206,
+      "wrong": 0,
+      "reasons": {
+        "length": 778,
+        "duration": 428
+      }
+    },
+    "heavy_noise_48k": {
+      "exact": 0,
+      "rejected": 1206,
+      "wrong": 0,
+      "reasons": {
+        "signal": 1206
+      }
+    },
+    "mild_noise_48k": {
+      "exact": 1206,
+      "rejected": 0,
+      "wrong": 0,
+      "reasons": {}
+    },
+    "ffmpeg_44k1": {
+      "exact": 1206,
+      "rejected": 0,
+      "wrong": 0,
+      "reasons": {}
+    },
+    "ffmpeg_44k1_plus_noise": {
+      "exact": 1206,
+      "rejected": 0,
+      "wrong": 0,
+      "reasons": {}
+    }
+  },
+  "effectiveSnrDb": {
+    "flip_plus_mild": {
+      "targetDb": 12,
+      "minDb": 11.99994286729497,
+      "maxDb": 12.000050530054587
+    },
+    "heavy_48k": {
+      "targetDb": -8,
+      "minDb": -7.999452050667943,
+      "maxDb": -7.982872736216644
+    },
+    "mild_48k": {
+      "targetDb": 12,
+      "minDb": 11.999951159758576,
+      "maxDb": 12.000050483791354
+    },
+    "mild_44k1": {
+      "targetDb": 12,
+      "minDb": 11.99994040372818,
+      "maxDb": 12.00005396770161
+    }
+  },
+  "cleanMs": {
+    "encode": {
+      "p50": 0.359,
+      "p95": 0.573,
+      "max": 1.033
+    },
+    "decodeAndCompare": {
+      "p50": 0.142,
+      "p95": 0.255,
+      "max": 0.656
+    }
+  },
+  "elapsedSeconds": 41.643
+}

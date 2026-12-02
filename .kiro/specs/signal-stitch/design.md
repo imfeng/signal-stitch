@@ -1,79 +1,75 @@
-# Signal Stitch — Design
+# Signal Stitch design
 
-## Architecture
+## Data Flow
 
-### Data Model
+### Sending (Compose)
+
 ```
-Handoff Record: [version, asset, source, revision, timestamp, note]
-- version: 1 (format version)
-- asset: string (equipment identifier)
-- source: string (originating location/system)
-- revision: positive integer (version of asset state)
-- timestamp: unix milliseconds (when recorded)
-- note: string (optional metadata/notes)
-```
-
-### Core Components
-
-#### 1. Handoff Engine
-- **Responsibility**: Parse, validate, and store handoff records
-- **Input**: WAV file or JSON array
-- **Output**: Atomic state update or conflict report
-- **Determinism**: Sorting and normalization before processing
-
-#### 2. Conflict Detector
-- **Same revision, different data**: Flag as conflict (retain both + metadata)
-- **Exact repeats**: Silently deduplicate
-- **No manual trust**: Report all conflicts to operator
-
-#### 3. Offline Cache
-- **Shell script**: Pre-computed JSON + loader
-- **Mobile layout**: CSS responsive grid for asset list
-- **Local storage**: Browser-safe persistence when online restored
-
-#### 4. WAV Handler
-- **Valid files**: Extract metadata (optional) or embed as base64 reference
-- **Damaged files**: Log corruption, skip processing, preserve record of attempt
-- **Sample files**: Included in test/fixtures/
-
-#### 5. Atomic Importer
-- **Transaction**: Read JSON, validate structure, merge state
-- **Rollback**: On any error, revert to prior state
-- **Verification**: Post-import consistency check
-
-### File Structure
-```
-signal-stitch/
-├── public/
-│   ├── index.html          (mobile-responsive UI)
-│   ├── app.js              (handoff logic)
-│   └── cache-loader.sh     (offline shell cache)
-├── src/
-│   ├── handoff.js          (core engine)
-│   ├── conflict.js         (conflict detection)
-│   ├── importer.js         (atomic import)
-│   └── wav-handler.js      (WAV validation)
-├── test/
-│   ├── acceptance.cjs      (acceptance tests)
-│   ├── deterministic.cjs   (property tests)
-│   └── fixtures/           (sample WAV + JSON)
-├── .kiro/
-│   ├── specs/signal-stitch/
-│   │   ├── requirements.md
-│   │   ├── design.md
-│   │   └── tasks.md
-│   ├── steering/handoff.md
-│   └── hooks/test.json
-└── package.json
+User input (asset, source, revision, note)
+  ↓ [validate]
+Handoff record [1, asset, source, revision, timestamp, note]
+  ↓ [JSON.stringify]
+JSON text
+  ↓ [codec.encode]
+WAV file (RIFF + PCM + AFSK modulation)
+  ↓ [download]
+User's Downloads folder
 ```
 
-## Determinism
-- **Sorting**: Assets always sorted alphabetically before processing
-- **Normalization**: Whitespace, encoding, timestamps rounded to milliseconds
-- **Hashing**: Handoff records hashed for idempotence check
-- **Tests**: Property-based using fast-check or similar
+### Receiving (Receive)
 
-## Security
-- **Checksums**: Optional; handoff record integrity verified on import
-- **No auth**: This is an offline system; operator assumes responsibility
-- **Data exposure**: Backups treated as sensitive (location-based WAV records)
+```
+WAV file (selected or dropped)
+  ↓ [codec.decode]
+JSON text + metadata (rate, CRC)
+  ↓ [JSON.parse + validate]
+Handoff record
+  ↓ [updateTimeline]
+IndexedDB (atomic merge)
+  ↓ [render]
+UI timeline with conflict markers
+```
+
+### Synchronization
+
+```
+Tab 1: updateTimeline([record])
+  ↓ [IndexedDB write]
+Database updated
+  ↓ [BroadcastChannel "updated"]
+Tab 2: receives message
+  ↓ [refresh]
+Read from IndexedDB
+  ↓ [render]
+UI synced
+```
+
+## Offline Operation
+
+1. **Initial load**: Browser downloads shell files, service worker caches
+2. **Compose & Receive**: All local (IndexedDB, codec, no network)
+3. **Import/Export**: File I/O, no network required
+4. **Samples**: Both bundled WAVs are cached with the shell.
+
+**Cache expiry**: Manual; deploy new version with updated cache name to invalidate
+
+## Static Deployment
+
+No backend required:
+- All logic runs in browser
+- IndexedDB provides local persistence
+- Service worker enables offline use
+- No server-side storage, authentication, or processing
+- Handoffs transferred via WAV files or backup JSON files
+
+The `merge(existing, incoming)` function implements deterministic, order-independent deduplication and ordering.
+
+### Algorithm Steps
+
+1. **Validate incoming**: Map `validate()` over all incoming records; throws on first error
+2. **Build canonical map**: Create Map keyed by `JSON.stringify(record)` for each existing record
+3. **Merge incoming**: For each validated incoming record, add to map (last write wins if key exists)
+4. **Sort records**: Extract array from map and sort by `order(a, b)` comparator
+5. **Return**: Sorted array with duplicates removed
+
+#

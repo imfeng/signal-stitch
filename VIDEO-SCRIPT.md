@@ -1,0 +1,15 @@
+# Signal Stitch · 2 minutes 36 seconds
+
+Record the running English interface and original generated tones. Prepare two independent browser profiles, each showing Offline ready. Use the downloaded file on removable storage for a two-device take, or show two profiles on one computer and label them accurately. Set the receiver offline before importing. Keep the pointer near the relevant receipt. Use the 25-second Kiro segment below.
+
+| Time | Picture and action | English narration |
+|---|---|---|
+| 0:00–0:17 | Show the receiver’s empty station, a radio and the handoff form. | “At shift change, someone needs to know where Radio Four went. An event contractor described covering replacement costs because it couldn’t trace who had received missing radios. Here’s how two crews could keep a record through an outage.” |
+| 0:17–0:42 | Sender enters Radio 04, Dock crew, revision 1, ‘Spare battery at dock.’ Download. Click Listen briefly at low volume. | “The dock crew enters the equipment, their name and a revision. Download produces a real WAV. These tones carry the equipment update itself. The sender keeps a local copy.” |
+| 0:42–1:05 | Show the receiver offline. Show the transfer medium and drop the downloaded WAV on the receiver. Zoom to the source, revision and time. | “The file travels with the shift handoff. On the receiving station, the modem reads the tones and checks the frame. That’s the dock crew’s original report, now in a second timeline.” |
+| 1:05–1:28 | Drop the same WAV again, then click Damaged frame. Click Gate radio to add revision 2. | “The second delivery is recognized as a repeat. This next file has a changed tone. The checksum fails and the log stays intact. A fresh revision from Gate B adds history. We can still read the dock crew’s earlier note.” |
+| 1:28–1:48 | Export JSON, reimport it and show the duplicate count. | “The shift lead can carry the complete log as JSON. Reimporting a backup merges it with the current log. If crews disagree at the same revision, both accounts stay in view for follow-up.” |
+| 1:48–2:13 | Show Kiro requirement REQ-23, red assertion at 6bb4734, diff of merge at af9c682, then green npm test and hook file. | “Kiro wrote the replay requirement and this test. The first useful failure shows an extra dock report after replay. Kiro fixed the merge to key on the complete record. An exact copy collapses, while a conflicting report survives. The save hook ran the tests again. All 150 variations pass.” |
+| 2:13–2:36 | Return to receiver timeline. Reveal Chrome and Firefox test results briefly, then end on the running station. | “We checked the file workflow offline in Chrome and Firefox. The sample files let you try an accepted handoff and a corrupted one immediately. Create your own, send it to a second browser and see what the next shift receives.” |
+
+For the historical red, extract the two files into a temporary directory with their original relative paths and run `node --test test/replay.test.cjs` there at each revision. Capture actual output. The English narration and screen recording are still to be recorded.

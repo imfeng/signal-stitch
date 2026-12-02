@@ -9,20 +9,29 @@
       throw new Error("Unrecognized handoff format.");
     const [, asset, source, revision, time, note] = record;
     for (const value of [asset, source, note]) {
-      if (typeof value !== "string" || !value.trim() || /[\u0000-\u001f\u007f\uD800-\uDFFF]/u.test(value))
-        throw new Error("Equipment, source and status each need readable text.");
+      if (
+        typeof value !== "string" ||
+        !value.trim() ||
+        /[\u0000-\u001f\u007f\uD800-\uDFFF]/u.test(value)
+      )
+        throw new Error(
+          "Equipment, source and status each need readable text.",
+        );
     }
     if (!Number.isSafeInteger(revision) || revision < 1 || revision > 999999)
       throw new Error("Revision must be a whole number from 1 to 999999.");
     if (!Number.isSafeInteger(time) || time < 0 || time > 8640000000000000)
       throw new Error("Invalid handoff time.");
     if (encoder.encode(JSON.stringify(record)).length > 200)
-      throw new Error("The handoff exceeds the 200-byte frame. Shorten the text.");
+      throw new Error(
+        "The handoff exceeds the 200-byte frame. Shorten the text.",
+      );
     return record;
   }
 
-  function order(a,b) {
-    const keyA = JSON.stringify(a), keyB = JSON.stringify(b);
+  function order(a, b) {
+    const keyA = JSON.stringify(a),
+      keyB = JSON.stringify(b);
     return b[4] - a[4] || (keyA < keyB ? -1 : keyA > keyB ? 1 : 0);
   }
 
@@ -53,10 +62,10 @@
   }
 
   function pack(records) {
-    return JSON.stringify({format: backupFormat, records});
+    return JSON.stringify({ format: backupFormat, records });
   }
 
-  const api = {validate, merge, pack, unpack};
+  const api = { validate, merge, pack, unpack };
   if (typeof module === "object" && module.exports) module.exports = api;
   else globalThis.Handoff = api;
 })();

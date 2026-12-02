@@ -1,15 +1,144 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#151e1c"><title>Signal Stitch · Crew handoffs</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="wrap mast"><strong><span class="mark" aria-hidden="true">∿</span> Signal Stitch</strong><span id="offline">Opening station…</span></div></header>
-<main class="wrap"><section class="hero"><div><p class="eyebrow">FIELD OPERATIONS / NIGHT SHIFT</p><h1>Handoff station<span>.</span></h1><p>Pass equipment updates between shifts in a WAV file. Open it on the receiving device to add a checked record.</p></div>
-<figure><figcaption><span>FRAME MONITOR</span><span id="scopeLabel">IDLE</span></figcaption><canvas id="scope" width="640" height="116" aria-label="PCM sample waveform of the last processed audio"></canvas><footer>1200 BAUD <span>•</span> TWO-TONE AUDIO <button id="listen" disabled aria-label="Play last verified WAV">▶ Listen</button></footer></figure></section>
-<div class="panels"><section class="panel"><div class="heading"><span class="port">TX</span><h2>Send a handoff</h2></div>
-<form id="compose"><div class="pair"><label>Equipment ID<input id="asset" required placeholder="Radio 04" maxlength="80"></label><label>Source / crew<input id="source" required placeholder="Dock crew" maxlength="80"></label></div>
-<div class="row"><label class="grow">Status update<input id="note" required placeholder="Charged and waiting at gate B" maxlength="200"></label><label>Revision<input id="revision" required type="number" min="1" max="999999" value="1"></label></div>
-<div class="foot"><button class="primary">Download WAV <span aria-hidden="true">↓</span></button><small id="budget"></small></div></form><p id="sendStatus" role="status"></p></section>
-<section class="panel"><div class="heading"><span class="port rx">RX</span><h2>Receive a handoff</h2></div>
-<div id="drop"><strong>Drop a handoff WAV here</strong><button type="button" id="pick">Choose WAV file</button><input hidden id="wav" type="file" accept=".wav,audio/wav"></div>
-<div class="samples">Try a sample <button id="sample">Gate radio</button><button id="damaged">Damaged frame</button></div><p id="receiveStatus" role="status">Waiting for a frame.</p></section></div>
-<section class="ledger"><div class="ledgerhead"><div><p class="eyebrow">SHIFT LOG</p><h2>Handoff timeline</h2></div><div class="actions"><button id="import">Import JSON</button><button id="export">Export JSON</button><input hidden id="backup" type="file" accept=".json,application/json"></div></div><p id="summary"></p><p id="backupStatus" role="status"></p><div id="entries"></div></section>
-<footer class="bottom">Signal Stitch · Equipment handoffs <span>Sources are crew-entered. Verify disputed reports with the crew.</span></footer></main>
-<script defer src="codec.js"></script><script defer src="handoff.js"></script><script defer src="store.js"></script><script defer src="app.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151e1c" />
+    <title>Signal Stitch · Crew handoffs</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <strong
+          ><span class="mark" aria-hidden="true">∿</span> Signal Stitch</strong
+        ><span id="offline">Opening station…</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">FIELD OPERATIONS / NIGHT SHIFT</p>
+          <h1>Handoff station<span>.</span></h1>
+          <p>
+            Pass equipment updates between shifts in a WAV file. Open it on the
+            receiving device to add a checked record.
+          </p>
+        </div>
+        <figure>
+          <figcaption>
+            <span>FRAME MONITOR</span><span id="scopeLabel">IDLE</span>
+          </figcaption>
+          <canvas
+            id="scope"
+            width="640"
+            height="116"
+            aria-label="PCM sample waveform of the last processed audio"
+          ></canvas>
+          <footer>
+            1200 BAUD <span>•</span> TWO-TONE AUDIO
+            <button id="listen" disabled aria-label="Play last verified WAV">
+              ▶ Listen
+            </button>
+          </footer>
+        </figure>
+      </section>
+      <div class="panels">
+        <section class="panel">
+          <div class="heading">
+            <span class="port">TX</span>
+            <h2>Send a handoff</h2>
+          </div>
+          <form id="compose">
+            <div class="pair">
+              <label
+                >Equipment ID<input
+                  id="asset"
+                  required
+                  placeholder="Radio 04"
+                  maxlength="80" /></label
+              ><label
+                >Source / crew<input
+                  id="source"
+                  required
+                  placeholder="Dock crew"
+                  maxlength="80"
+              /></label>
+            </div>
+            <div class="row">
+              <label class="grow"
+                >Status update<input
+                  id="note"
+                  required
+                  placeholder="Charged and waiting at gate B"
+                  maxlength="200" /></label
+              ><label
+                >Revision<input
+                  id="revision"
+                  required
+                  type="number"
+                  min="1"
+                  max="999999"
+                  value="1"
+              /></label>
+            </div>
+            <div class="foot">
+              <button class="primary">
+                Download WAV <span aria-hidden="true">↓</span></button
+              ><small id="budget"></small>
+            </div>
+          </form>
+          <p id="sendStatus" role="status"></p>
+        </section>
+        <section class="panel">
+          <div class="heading">
+            <span class="port rx">RX</span>
+            <h2>Receive a handoff</h2>
+          </div>
+          <div id="drop">
+            <strong>Drop a handoff WAV here</strong
+            ><button type="button" id="pick">Choose WAV file</button
+            ><input hidden id="wav" type="file" accept=".wav,audio/wav" />
+          </div>
+          <div class="samples">
+            Try a sample <button id="sample">Gate radio</button
+            ><button id="damaged">Damaged frame</button>
+          </div>
+          <p id="receiveStatus" role="status">Waiting for a frame.</p>
+        </section>
+      </div>
+      <section class="ledger">
+        <div class="ledgerhead">
+          <div>
+            <p class="eyebrow">SHIFT LOG</p>
+            <h2>Handoff timeline</h2>
+          </div>
+          <div class="actions">
+            <button id="import">Import JSON</button
+            ><button id="export">Export JSON</button
+            ><input
+              hidden
+              id="backup"
+              type="file"
+              accept=".json,application/json"
+            />
+          </div>
+        </div>
+        <p id="summary"></p>
+        <p id="backupStatus" role="status"></p>
+        <div id="entries"></div>
+      </section>
+      <footer class="bottom">
+        Signal Stitch · Equipment handoffs
+        <span
+          >Sources are crew-entered. Verify disputed reports with the
+          crew.</span
+        >
+      </footer>
+    </main>
+    <script defer src="codec.js"></script>
+    <script defer src="handoff.js"></script>
+    <script defer src="store.js"></script>
+    <script defer src="app.js"></script>
+  </body>
+</html>
