@@ -6,6 +6,8 @@ Signal Stitch lets event and warehouse crews carry a short equipment update to t
 
 **Kiroween 2026 · Frankenstein.** The two-tone modem carries a record between isolated stations. The offline ledger tracks revisions and conflicting reports.
 
+[Open the live station](https://imfeng.github.io/signal-stitch/)
+
 ## Try a handoff
 
 1. Open the station in two browser profiles or on two devices. Each profile has its own timeline. The **Gate radio** sample exercises the actual receiver.

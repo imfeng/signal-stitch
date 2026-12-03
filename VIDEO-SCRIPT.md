@@ -1,15 +1,31 @@
 # Signal Stitch · 2 minutes 36 seconds
 
-Record the running English interface and original generated tones. Prepare two independent browser profiles, each showing Offline ready. Use the downloaded file on removable storage for a two-device take, or show two profiles on one computer and label them accurately. Set the receiver offline before importing. Keep the pointer near the relevant receipt. Use the 25-second Kiro segment below.
+The recorded demo uses two isolated desktop browser profiles on one computer. All station footage comes from the [live deployment](https://imfeng.github.io/signal-stitch/). The receiving profile reloaded with its network disabled before opening the downloaded file. The English narration also appears as captions.
 
-| Time | Picture and action | English narration |
-|---|---|---|
-| 0:00–0:17 | Show the receiver’s empty station, a radio and the handoff form. | “At shift change, someone needs to know where Radio Four went. An event contractor described covering replacement costs because it couldn’t trace who had received missing radios. Here’s how two crews could keep a record through an outage.” |
-| 0:17–0:42 | Sender enters Radio 04, Dock crew, revision 1, ‘Spare battery at dock.’ Download. Click Listen briefly at low volume. | “The dock crew enters the equipment, their name and a revision. Download produces a real WAV. These tones carry the equipment update itself. The sender keeps a local copy.” |
-| 0:42–1:05 | Show the receiver offline. Show the transfer medium and drop the downloaded WAV on the receiver. Zoom to the source, revision and time. | “The file travels with the shift handoff. On the receiving station, the modem reads the tones and checks the frame. That’s the dock crew’s original report, now in a second timeline.” |
-| 1:05–1:28 | Drop the same WAV again, then click Damaged frame. Click Gate radio to add revision 2. | “The second delivery is recognized as a repeat. This next file has a changed tone. The checksum fails and the log stays intact. A fresh revision from Gate B adds history. We can still read the dock crew’s earlier note.” |
-| 1:28–1:48 | Export JSON, reimport it and show the duplicate count. | “The shift lead can carry the complete log as JSON. Reimporting a backup merges it with the current log. If crews disagree at the same revision, both accounts stay in view for follow-up.” |
-| 1:48–2:13 | Show Kiro requirement REQ-23, red assertion at c1bc16c, diff of merge at 70fbb52, then green npm test and hook file. | “Kiro wrote the replay requirement and this test. The first useful failure shows an extra dock report after replay. Kiro fixed the merge to key on the complete record. An exact copy collapses, while a conflicting report survives. The save hook ran the tests again. All 150 variations pass.” |
-| 2:13–2:36 | Return to receiver timeline. Reveal Chrome and Firefox test results briefly, then end on the running station. | “We checked the file workflow offline in Chrome and Firefox. The sample files let you try an accepted handoff and a corrupted one immediately. Create your own, send it to a second browser and see what the next shift receives.” |
+## 0:00–0:17 · Empty receiving station and independent sending profile
 
-For the historical red, extract the two files into a temporary directory with their original relative paths and run `node --test test/replay.test.cjs` there at each revision. Capture actual output. The English narration and screen recording are still to be recorded.
+At shift change, where did Radio Four go? The next crew needs more than a guess. An event contractor described paying for missing radios when it could not trace who received them. Here are two independent browser profiles on one computer.
+
+## 0:17–0:42 · Dock crew fills the form, downloads a WAV and plays the generated tones
+
+The dock crew starts a handoff for Radio Four and identifies who is sending it. The message says where the spare battery is. This is the first revision for that radio. Download saves a local record and creates a WAV file. Those tones carry the update itself.
+
+## 0:42–1:05 · Offline receiving profile reloads and opens the sender’s actual file
+
+The receiving profile is offline. Reloading still opens the station from its local cache. We open the file we just downloaded. The modem reads its tones and verifies the frame. The next crew can now see the original source, revision, time and battery note in its own timeline.
+
+## 1:05–1:28 · Replay, damaged sample and a second revision
+
+What happens if the same file arrives twice? The receiver recognizes the repeat. This sample contains a changed tone. The checksum fails, and the station leaves the log intact. Gate B sends a second revision. Both crews’ reports stay in the equipment history.
+
+## 1:28–1:48 · Timeline export, reimport and persistence
+
+The shift lead can export the full timeline as a JSON backup. Importing that backup reports two duplicates and adds zero new records. The timeline survives a reload. Different reports at the same revision are kept for follow-up.
+
+## 1:48–2:13 · REQ-23, failing assertion at c1bc16c, fix at 70fbb52, save hook and passing tests
+
+Kiro’s specification calls for exact replays to collapse and disagreements to survive. The property test caught this extra Dock report. The earlier merge simply appended it. Kiro fixed the merge by using the full record as its key. The save hook runs the tests. The corrected implementation passes all one hundred and fifty generated cases.
+
+## 2:13–2:36 · Live acceptance results and the running station
+
+Chrome and Firefox both passed the live, offline file transfer and backup checks. Try the two samples to see an accepted handoff and a damaged frame. Then send your own update to another profile and see exactly what the next shift receives.
